@@ -1,0 +1,316 @@
+{
+  "name": "v090_wave4_omega_v2",
+  "notes": "Wave-4 Omega v2 Surgical (F_soft160_c640_t35)",
+  "submission_path": "runs/submissions/v090_wave4_omega_v2.parquet",
+  "sha256": "9f930ae6356d1688219a996d53dd217f5c71108f22361c22846ff35db5223dcd",
+  "size_mb": 20.06,
+  "eb_mode": "flat_v049",
+  "own_workspace_only": true,
+  "blend_spec": {
+    "type": "9cluster_v2_surgical",
+    "cfg_key": "F_soft160_c640_t35",
+    "meta": {
+      "zvl_mode": "mix",
+      "cp_mode": "full_cp0_t35",
+      "c5_v18_m50_only": true,
+      "c6_mid_scale": 0.4,
+      "xcat_m_max": "soft160",
+      "late_w": 0.25,
+      "members": {
+        "C1_NEURAL128K_ZVL": [
+          [
+            "rh_d128",
+            1.0
+          ],
+          [
+            "rh_d160",
+            1.0
+          ],
+          [
+            "rh_d160_last",
+            1.5
+          ],
+          [
+            "rh_dcn",
+            1.1
+          ],
+          [
+            "rh_dcn_c100",
+            1.3
+          ],
+          [
+            "rh_dcn_c100_last",
+            1.3
+          ],
+          [
+            "rh_d160_c100",
+            2.0
+          ]
+        ],
+        "C2_TREES292K_ZVL": [
+          [
+            "c292k_deconf_lgb",
+            1.5
+          ],
+          [
+            "c292k_deconf_xgb",
+            1.1
+          ],
+          [
+            "c292k_tabm",
+            1.8
+          ],
+          [
+            "c292k_qsm8",
+            2.4
+          ],
+          [
+            "c100k_grand",
+            1.2
+          ],
+          [
+            "gk60k_grand",
+            0.9
+          ],
+          [
+            "gk40k_super",
+            0.9
+          ]
+        ],
+        "C3_FT_LONG": [
+          [
+            "FT_RH128K_M100",
+            0.45454545454545453
+          ],
+          [
+            "FT_RH160_M100",
+            0.5454545454545454
+          ]
+        ],
+        "C4_META_V5": [
+          [
+            "M5D_TX_M100",
+            0.38235294117647056
+          ],
+          [
+            "M5C_TX_M100",
+            0.3235294117647059
+          ],
+          [
+            "M5_SC",
+            0.2941176470588235
+          ]
+        ],
+        "C5_TS_ALL_hi": [
+          [
+            "ts18:xgb_qsm_d3_v18_all",
+            0.205607476635514
+          ],
+          [
+            "ts18:lgb_qsm_d3_v18_all",
+            0.16822429906542055
+          ],
+          [
+            "ts17:xgb_qsm_d3_v17_all",
+            0.16822429906542055
+          ],
+          [
+            "ts17:lgb_qsm_d3_v17_all",
+            0.14018691588785046
+          ],
+          [
+            "ts17:xgb_hyb_d3_v17_all",
+            0.09345794392523364
+          ],
+          [
+            "ts15:xgb_hyb_d3_clean255_all",
+            0.08411214953271028
+          ],
+          [
+            "ts15:xgb_qsm_d3_clean255_all",
+            0.08411214953271028
+          ],
+          [
+            "ts11:xgb_qsm_whitecat_all",
+            0.05607476635514018
+          ]
+        ],
+        "C5_TS_ALL_lo": [
+          [
+            "ts17:xgb_qsm_d3_v17_all",
+            0.26865671641791045
+          ],
+          [
+            "ts17:lgb_qsm_d3_v17_all",
+            0.22388059701492538
+          ],
+          [
+            "ts17:xgb_hyb_d3_v17_all",
+            0.14925373134328357
+          ],
+          [
+            "ts15:xgb_hyb_d3_clean255_all",
+            0.13432835820895522
+          ],
+          [
+            "ts15:xgb_qsm_d3_clean255_all",
+            0.13432835820895522
+          ],
+          [
+            "ts11:xgb_qsm_whitecat_all",
+            0.08955223880597014
+          ]
+        ],
+        "C6_TS_LONG_hi": [
+          [
+            "PC10_M100",
+            0.5555555555555555
+          ],
+          [
+            "V15B_M100",
+            0.4444444444444444
+          ]
+        ],
+        "C6_TS_LONG_mid": [
+          [
+            "V18_ZL_M50",
+            0.6
+          ],
+          [
+            "V17_ZL_M50",
+            0.4
+          ]
+        ],
+        "C7_ANALYTICAL": [
+          [
+            "ZVL3_M100",
+            0.455
+          ],
+          [
+            "GEO4_M160",
+            0.245
+          ],
+          [
+            "WCAT_v7_v8_softattn_mix",
+            0.3
+          ]
+        ],
+        "C8_M4_TX": [
+          [
+            "M4_TX",
+            1.0
+          ]
+        ],
+        "C9_XCAT_CATPRIOR": [
+          [
+            "catprior_v1_cb",
+            0.6
+          ],
+          [
+            "catprior_v1_lgb",
+            0.4
+          ]
+        ]
+      }
+    },
+    "cluster_weights": {
+      "C1_NEURAL128K_ZVL": 0.013999999999999999,
+      "C2_TREES292K_ZVL": 0.01892,
+      "C3_FT_LONG": 0.6,
+      "C4_META_V5": 0.9285,
+      "C5_TS_ALL": 0.9550000000000001,
+      "C6_TS_LONG": 0.5744999999999999,
+      "C7_ANALYTICAL": 0.016,
+      "C8_M4_TX": 0.1821,
+      "C9_XCAT_CATPRIOR": 0.0102
+    },
+    "extra_cp": 0.003,
+    "eb_mode": "flat_v049"
+  },
+  "metrics_vs_live": {
+    "name": "v090_wave4_omega_v2",
+    "dALL": 0.0006746394484270711,
+    "zALL": 2.6007006206299965,
+    "fpos": 5,
+    "dPUB": 0.0007148817945855823,
+    "dPRV": 0.0006865572434717162,
+    "dLA": 0.0010615172720951636,
+    "dFWD": 0.00041387983103902126,
+    "dM50": 0.0005670067746043402,
+    "dM160": 0.0009818337869924138,
+    "mb_pos": 4,
+    "dH15": 0.001200459877997786,
+    "dH256": 0.0005036560532671534,
+    "dXC": -0.00037914645435186295,
+    "d10c": 0.0005965602792827549,
+    "dQ": -0.0002876240140352593,
+    "dQl": -0.0014229685504432155,
+    "dQlf": -0.0011590571503159453,
+    "d108h": 0.0003124030744910411,
+    "neg_mu": -0.10238794888726518,
+    "par": 92.96430865233347,
+    "df5": -0.04717186624689618,
+    "dcp": 0.09047961411753809,
+    "dfr": 0.19379844961240345,
+    "n_flips_pub": 516
+  },
+  "pdf_diagnostics": {
+    "cand": {
+      "gt10cat": 0.34030587002470963,
+      "Top1Cat_pct": 52.17361159259516,
+      "WCatTop1_pct": 26.358777250615578,
+      "RareCat": 0.33693684458765905,
+      "Top3_L1_Warm": 0.7710236754379054,
+      "L1_Top3_share_pct": 28.94219880283806,
+      "M_lt50": 0.5279453383340061,
+      "M_gt160": 0.2889829273461752
+    },
+    "live": {
+      "gt10cat": 0.33970930974542685,
+      "Top1Cat_pct": 52.14587811134993,
+      "WCatTop1_pct": 26.08852321181911,
+      "RareCat": 0.336278968370037,
+      "Top3_L1_Warm": 0.7659213636912884,
+      "L1_Top3_share_pct": 28.805842520048994,
+      "M_lt50": 0.5273783315594018,
+      "M_gt160": 0.2880010935591828
+    }
+  },
+  "click_redraw_se": {
+    "temper": 0.8,
+    "n_sim": 400,
+    "pub": {
+      "n_feeds": 8580,
+      "paired_se": 0.0006913962716170796
+    },
+    "priv": {
+      "n_feeds": 20015,
+      "paired_se": 0.0004309903220907808
+    }
+  },
+  "vs_LIVE_parquet": {
+    "spearman": 0.998731,
+    "top1_agree_pct": 94.338
+  },
+  "override_audit": {
+    "hits_gt500": 197,
+    "hits_rank1": 108,
+    "hits_pub_rank1": 58,
+    "mean_score_neg": 0.05149,
+    "mean_score_b3": 0.70701
+  },
+  "sub_info": {
+    "path": "runs/submissions/v090_wave4_omega_v2.parquet",
+    "sha256": "9f930ae6356d1688219a996d53dd217f5c71108f22361c22846ff35db5223dcd",
+    "check": {
+      "rows": 2904806,
+      "feeds": 28595,
+      "status": "passed"
+    },
+    "eb_mode": "flat_v049",
+    "vs_v049": {
+      "rank_corr": 0.9894755556997002,
+      "top1_agreement_pct": 80.08043364224515
+    }
+  }
+}

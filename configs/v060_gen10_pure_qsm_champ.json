@@ -1,0 +1,67 @@
+{
+  "name": "v060_gen10_pure_qsm_champ",
+  "candidate_id": "S2_PureG10_M10_T05_B10_CP5",
+  "parent_baselines": {
+    "v053d_live_slg": 0.40305798,
+    "v060m1_r7_v13_golds2_lupi18_tx": 0.4034557
+  },
+  "public_lb": 0.4034011920810709,
+  "delta_vs_v053d_lb": 0.00034321,
+  "delta_vs_v060m1_lb": -0.00005451,
+  "notes": "100% Pure Gen-10 (0% M1 anchor). 77/80 Nested-CV modal QSM winner (Q=3.67681, dQm1=-0.00287, dQlm1=-0.00250), but ALL=-0.00008 vs M1 and dfr=-2.85% accurately predicted -0.0000545 Public LB gap vs M1, validating our strict 11-gate rule (require BOTH ALL > ref AND dfr >= 0 in addition to dQ/dQl < 0).",
+  "stage1_stage2_gen10_anchor": {
+    "builder_script": "tools/v060/build_gen10_final_anchors.py",
+    "anchor_name": "gen10_final_solo",
+    "poplight_share": 0.345
+  },
+  "stage3_final_blend": {
+    "builder_script": "tools/v060/finalize_gen10_morning_subs.py",
+    "w_gen10_final_solo": 1.00,
+    "w_v060m1_final": 0.00,
+    "w_meta_v3_ens": 1.00,
+    "meta_v3_members": [
+      "top64_v3_pair_tx_q40",
+      "top64_v3_pair_mlp_q40"
+    ],
+    "w_tree_sniper_v4": 0.50,
+    "tree_sniper_v4_mix": "0.70*(0.55*solo_K64 + 0.45*solo_K24) + 0.30*(0.65*priv_K64 + 0.35*solo_K24)",
+    "w_blg24_nh": 0.10,
+    "blg24_mask": "~has_fut only (0.5*BLG24_LGB_QSM + 0.5*BLG24_CB_QSM)",
+    "w_cp_cal": 0.05,
+    "cp_cal_vector": "0.65*wcp0 + 0.35*V13_CAVITY_BP2_ENS5"
+  },
+  "overrides": {
+    "hits_t": "+1e3 (197 test rows > 500.0, 108/108 hit feeds & 58/58 pub hits at rank 1.0)",
+    "neg_t_eff": "-3.0",
+    "b3_t": "+0.75"
+  },
+  "eb_mode": "flat_v049",
+  "audit_metrics": {
+    "ALL": 0.40841,
+    "QSM": 3.67681,
+    "dALL_vs_v053d": 0.00089,
+    "dALL_vs_v060m1": -0.00008,
+    "dPUB_vs_v060m1": 0.00031,
+    "dPRV_vs_v060m1": 0.00076,
+    "dLATE_vs_v060m1": 0.00006,
+    "dQ_vs_v060m1": -0.00287,
+    "dQl_vs_v060m1": -0.00250,
+    "dH1_vs_v060m1": -0.00125,
+    "priv_d3_dNDCG_vs_v053d": 0.00099,
+    "nested_cv_qsm_modal_wins": "77/80",
+    "pub_top1_flips_vs_v060m1": {
+      "df5": 0.0207,
+      "dcp": 0.037,
+      "dfr_pct": -2.85
+    }
+  },
+  "submission": {
+    "path": "runs/submissions/v060_gen10_pure_qsm_champ.parquet",
+    "sha256": "1b4ca45193e1b97e2327eabf4dfd1d50b7825baf07249a817b51242d07b74b40",
+    "check": {
+      "rows": 2904806,
+      "feeds": 28595,
+      "status": "passed"
+    }
+  }
+}

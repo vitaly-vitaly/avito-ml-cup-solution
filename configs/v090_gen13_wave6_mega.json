@@ -1,0 +1,370 @@
+{
+  "name": "v090_gen13_wave6_mega",
+  "notes": "Gen-13 Wave-5 (fixed_gfr135, gfr=1.350, eb=flat_v049)",
+  "submission_path": "runs/submissions/v090_gen13_wave6_mega.parquet",
+  "sha256": "ce0f816883963fc0abe1f2e3fbe2d1bca9043f7ccdd0654dcf55422f26aafcf0",
+  "size_mb": 20.05,
+  "eb_mode": "flat_v049",
+  "own_workspace_only": true,
+  "blend_spec": {
+    "type": "gen13_wave5_omega",
+    "mode": "fixed_gfr135",
+    "args": {
+      "c1_sc_w": 0.85,
+      "c2_sc_w": 0.85,
+      "c11_sc_w": 0.55,
+      "c11_max_w": 0.02,
+      "c11_init": 0.011,
+      "no_278k_rh": false,
+      "use_496k_rh": true,
+      "use_mid50": false,
+      "no_cp4": true,
+      "use_m6": false,
+      "use_ft_dual": true,
+      "use_bilin246m": true,
+      "use_zvl_gbdt": false,
+      "clean_c5": true,
+      "skip_m5f_pair": true,
+      "skip_m5f_wc": true,
+      "use_fresh_cluster": false,
+      "no_c9": true,
+      "c5_warm_only": true,
+      "c5_m100_warm_only": false,
+      "c3c4_fr": 1.25,
+      "c8_fr": 1.2,
+      "modes": [
+        "fixed_gfr135"
+      ],
+      "extra_cp": 0.003,
+      "late_w": 0.25,
+      "save_json": "runs/v090/opt_gen13_wave6_mega_submit3.json",
+      "export_mode": "fixed_gfr135",
+      "export_name": "v090_gen13_wave6_mega",
+      "eb_mode": "flat_v049"
+    },
+    "members": {
+      "C1": [
+        [
+          "rh_d128",
+          1.0
+        ],
+        [
+          "rh_d160",
+          1.0
+        ],
+        [
+          "rh_d160_last",
+          1.5
+        ],
+        [
+          "rh_dcn_c100",
+          1.3
+        ],
+        [
+          "rh_dcn_c100_last",
+          1.3
+        ],
+        [
+          "rh_d160_c100",
+          2.0
+        ],
+        [
+          "rh_sm160",
+          2.0
+        ],
+        [
+          "rh_sm192",
+          2.0
+        ],
+        [
+          "rh_278k_sddcn",
+          3.2
+        ],
+        [
+          "rh_278k_tx",
+          2.8
+        ],
+        [
+          "rh_278k_tx_last",
+          2.0
+        ],
+        [
+          "rh_496k_sddcn",
+          4.0
+        ]
+      ],
+      "C1M_mid50": [],
+      "C2": [
+        [
+          "c278k_up_lgb",
+          2.0
+        ],
+        [
+          "c278k_up_xgb",
+          1.8
+        ],
+        [
+          "c278k_up_cb",
+          1.8
+        ],
+        [
+          "c278k_up_et",
+          1.5
+        ],
+        [
+          "c292k_deconf_lgb",
+          1.5
+        ],
+        [
+          "c292k_deconf_xgb",
+          1.1
+        ],
+        [
+          "c292k_qsm8",
+          2.4
+        ],
+        [
+          "c100k_grand",
+          1.2
+        ],
+        [
+          "gk60k_grand",
+          0.9
+        ],
+        [
+          "gk40k_super",
+          0.9
+        ],
+        [
+          "c278k_up_setdcn",
+          2.2
+        ],
+        [
+          "c278k_up_tabm",
+          1.8
+        ],
+        [
+          "c292k_tabm",
+          1.8
+        ],
+        [
+          "c292k_setdcn_s70",
+          1.6
+        ],
+        [
+          "c292k_setdcn_all",
+          0.8
+        ]
+      ],
+      "C3": [
+        [
+          "FT_RH128K_M100",
+          0.45454545454545453
+        ],
+        [
+          "FT_RH160_M100",
+          0.5454545454545454
+        ],
+        [
+          "ft_dual_496k_sddcn_wc",
+          1.1
+        ]
+      ],
+      "C4": [
+        [
+          "M5D_TX_M100",
+          1.3
+        ],
+        [
+          "M5C_TX_M100",
+          1.1
+        ],
+        [
+          "M5_SC",
+          1.0
+        ],
+        [
+          "m5e_k160_wcat_tx_subcell_omega_m100",
+          1.8
+        ],
+        [
+          "m5f_k160_wcat_tx_subcell_496k_m100",
+          2.4
+        ]
+      ],
+      "C9_gbdt": [
+        "cp1_cb",
+        "cp1_lgb"
+      ],
+      "C9_neu": [
+        "rh_sm160_cp",
+        "rh_sm160_cp_last",
+        "rh_sm192_cp",
+        "rh_278k_tx_cp",
+        "rh_496k_sddcn_cp",
+        "rh_496k_sddcn_cp_last"
+      ],
+      "C10_m6": [],
+      "C11_bilin": [
+        [
+          "v4_dblcent_deep_top3",
+          0.14
+        ],
+        [
+          "v4_dblcent_rec_sharp",
+          0.11
+        ],
+        [
+          "v4_dblcent_hi_top2",
+          0.09
+        ],
+        [
+          "v4_dblcent_cos_top3",
+          0.08
+        ],
+        [
+          "v4_dblcent_sc_lse",
+          0.05
+        ],
+        [
+          "v4_dblcent_cat_top3",
+          0.05
+        ],
+        [
+          "v3_vcent_rec_sharp",
+          0.12
+        ],
+        [
+          "v3_dblcent_all_top3",
+          0.09
+        ],
+        [
+          "v3_catcent_all_top3",
+          0.07
+        ],
+        [
+          "v3_vcent_deep_top3",
+          0.05
+        ],
+        [
+          "v3_vcent_hi_top2",
+          0.04
+        ],
+        [
+          "asym_rec_lse",
+          0.06
+        ],
+        [
+          "v2_deep_top3",
+          0.03
+        ],
+        [
+          "hrec16_fd",
+          0.02
+        ]
+      ],
+      "C12_gbdt": []
+    },
+    "cluster_weights": {
+      "C1_NEURAL_ZVL": 0.01288,
+      "C2_DECONF_ZVL": 0.02016,
+      "C3_FT_LONG": 0.5599999999999999,
+      "C4_META_V5": 0.9,
+      "C5_TS_ALL": 0.97,
+      "C6_TS_LONG": 0.566,
+      "C7_ANALYTICAL": 0.0148,
+      "C8_M4_TX": 0.1828,
+      "C11_BILIN246M": 0.0118
+    },
+    "med_gfr": 1.35,
+    "fwd_gfr": 1.35,
+    "extra_cp": 0.003,
+    "eb_mode": "flat_v049"
+  },
+  "metrics_vs_live": {
+    "name": "v090_gen13_wave6_mega",
+    "dALL": 0.0007771671918735621,
+    "zALL": 3.1146870889636915,
+    "fpos": 5,
+    "dPUB": 0.0008294939267589784,
+    "dPRV": 0.0008238314434258865,
+    "dLA": 0.0013787610911681547,
+    "dFWD": 0.0004662257587690899,
+    "dM50": 0.0006992514956284418,
+    "dM160": 0.0010550419539481217,
+    "mb_pos": 4,
+    "dH15": 7.687013161506981e-05,
+    "dH256": 0.00041633844358494643,
+    "dXC": 0.0005406100612731068,
+    "d10c": 0.0007242025803243153,
+    "dQ": -0.0002580532362350674,
+    "dQl": -0.0017127563805883206,
+    "dQlf": -0.0014983238980721403,
+    "d108h": 0.0011839272202087692,
+    "neg_mu": -0.10101644990187797,
+    "par": 96.953511186414,
+    "df5": -0.054526140589913896,
+    "dcp": 0.10510541953850411,
+    "dfr": 0.0,
+    "n_flips_pub": 501
+  },
+  "pdf_diagnostics": {
+    "cand": {
+      "gt10cat": 0.34043351232575114,
+      "Top1Cat_pct": 52.16667822228385,
+      "WCatTop1_pct": 26.36478289592217,
+      "RareCat": 0.33659903369215355,
+      "Top3_L1_Warm": 0.7740597349337348,
+      "L1_Top3_share_pct": 29.023088123136656,
+      "M_lt50": 0.5280775830550303,
+      "M_gt160": 0.2890561355131309
+    },
+    "live": {
+      "gt10cat": 0.33970930974542685,
+      "Top1Cat_pct": 52.14587811134993,
+      "WCatTop1_pct": 26.08852321181911,
+      "RareCat": 0.336278968370037,
+      "Top3_L1_Warm": 0.7659213636912884,
+      "L1_Top3_share_pct": 28.805842520048994,
+      "M_lt50": 0.5273783315594018,
+      "M_gt160": 0.2880010935591828
+    }
+  },
+  "click_redraw_se": {
+    "temper": 0.8,
+    "n_sim": 400,
+    "pub": {
+      "n_feeds": 8580,
+      "paired_se": 0.0006870857479780298
+    },
+    "priv": {
+      "n_feeds": 20015,
+      "paired_se": 0.00043150992044189746
+    }
+  },
+  "vs_LIVE_parquet": {
+    "spearman": 0.998865,
+    "top1_agree_pct": 94.457
+  },
+  "override_audit": {
+    "hits_gt500": 197,
+    "hits_rank1": 108,
+    "hits_pub_rank1": 58,
+    "mean_score_neg": 0.05144,
+    "mean_score_b3": 0.70663
+  },
+  "sub_info": {
+    "path": "runs/submissions/v090_gen13_wave6_mega.parquet",
+    "sha256": "ce0f816883963fc0abe1f2e3fbe2d1bca9043f7ccdd0654dcf55422f26aafcf0",
+    "check": {
+      "rows": 2904806,
+      "feeds": 28595,
+      "status": "passed"
+    },
+    "eb_mode": "flat_v049",
+    "vs_v049": {
+      "rank_corr": 0.989065118532235,
+      "top1_agreement_pct": 79.90208078335374
+    }
+  }
+}

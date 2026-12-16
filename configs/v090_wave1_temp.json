@@ -1,0 +1,102 @@
+{
+  "name": "v090_wave1_temp",
+  "public_lb": 0.4035891894638627,
+  "public_lb_delta_vs_live": -0.00027159,
+  "public_lb_diagnosis": "Within 0.4 sigma of Public click-redraw SE (0.00072), driven by un-FT'd Wave-1 neural models diluting FT'd H256 sequence models (H256 -0.00076), K=256-only m_pow=0.20 TreeSniper hurting short slates (M<50 -0.00084; fixed by newly trained K=32 m_pow=0.0 sniper dropping Qlf to -0.00104), and +2.73% positive fresh shift (dfr) vs LIVE 0%.",
+  "notes": "v090 Wave-1 mid-competition checkpoint: 37.5% wave1f (reg100) + 37.5% wave1c (reg220) + 25% LIVE_S2 (14 S1_v090 trees, NI2-v512-Omega Full/Pop-v2, RankMixer-DCNv3, CP_LG v24+v25_CatProp, v090_user_trfeed8, VecEB-128) + K=256 TreeSniper v6 (0.80) + K=256 Meta-v7 (0.40) + fw-aligned LegacyG11 S3 (0.75), flat_v049 ItemEB",
+  "submission_path": "runs/submissions/v090_wave1_temp.parquet",
+  "sha256": "9a4be6e6d3f90e4afd3d7f1a738579423725e2578a9e1fee43bec446a0945e59",
+  "size_mb": 20.05,
+  "eb_mode": "flat_v049",
+  "weights": {
+    "anchor_a": "v090_wave1f",
+    "anchor_b": "v090_wave1c",
+    "w_anchor_b": 0.5,
+    "w_live_s2": 0.25,
+    "w_meta7": 0.4,
+    "w_sniper6": 0.8,
+    "w_legacy_s3": 0.75,
+    "w_blg": 0.08,
+    "w_cp": 0.075
+  },
+  "gates_vs_live_040386": {
+    "ALL": 0.4081922591789952,
+    "dALL": -9.499700569584602e-09,
+    "seALL": 0.0002946611684044158,
+    "PUB": 0.3856100639774515,
+    "dPUB": 0.00017341303246504744,
+    "PRV": 0.3823574703266295,
+    "dPRV": 0.0002299408041739968,
+    "LATE": 0.4067825594988309,
+    "dLATE": -1.913264127230966e-05,
+    "seLATE": 0.0004532199654922243,
+    "FWD": 0.4067964468296581,
+    "dFWD": -5.245310445101126e-06,
+    "M80": 0.3089156456919634,
+    "dM80": 0.0005090909168857136,
+    "H15": 0.4309881935386092,
+    "dH15": -0.0005046306950732271,
+    "NOFUT": 0.5396228706868819,
+    "dNOFUT": 0.0007335539914503642,
+    "XCOLD": 0.4908465106039073,
+    "dXCOLD": 0.00034423125455029563,
+    "POSW": 0.41044815188326567,
+    "dPOSW": 8.472520204433343e-05,
+    "Q": 3.6752566196048813,
+    "Ql": 3.6712271825187743,
+    "Qlf": 3.670857453572231,
+    "H1": 0.13499271996117312,
+    "pD3": -4.899318698950994e-05,
+    "df5": -0.05071203058416196,
+    "dcp": 0.016702335085230793,
+    "dfr": 2.7272727272727226,
+    "par": 99.85410155535064
+  },
+  "slices": {
+    "ALL": 0.4081922591789952,
+    "LATE": 0.4067825594988309,
+    "FWD": 0.4067964468296581,
+    "M_lt50": 0.5265363362465489,
+    "M_gt160": 0.28910983512884736,
+    "H256": 0.3968342703681144,
+    "XCOLD": 0.4908465106039073,
+    "Q": 3.6752566196048813,
+    "Ql": 3.6712271825187743,
+    "Qlf": 3.670857453572231
+  },
+  "click_redraw_se": {
+    "temper": 0.8,
+    "n_sim": 400,
+    "pub": {
+      "n_feeds": 8580,
+      "paired_se": 0.00071857529411454
+    },
+    "priv": {
+      "n_feeds": 20015,
+      "paired_se": 0.00043502567007444294
+    }
+  },
+  "vs_LIVE_parquet": {
+    "mean_per_feed_spearman": 0.998586,
+    "top1_agree_pct": 95.531
+  },
+  "override_audit": {
+    "hits_rank1": 108,
+    "hits_pub_rank1": 58,
+    "mean_score_neg": 0.05069
+  },
+  "sub_info": {
+    "path": "runs/submissions/v090_wave1_temp.parquet",
+    "sha256": "9a4be6e6d3f90e4afd3d7f1a738579423725e2578a9e1fee43bec446a0945e59",
+    "check": {
+      "rows": 2904806,
+      "feeds": 28595,
+      "status": "passed"
+    },
+    "eb_mode": "flat_v049",
+    "vs_v049": {
+      "rank_corr": 0.9895080953319829,
+      "top1_agreement_pct": 80.5875152998776
+    }
+  }
+}

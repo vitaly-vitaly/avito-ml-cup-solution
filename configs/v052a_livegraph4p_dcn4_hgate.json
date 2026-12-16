@@ -1,0 +1,128 @@
+{
+  "name": "v052_dcn4_lg4_045",
+  "parent_baseline": "v049_10mt_edge_pfdclean (0.402312 Public LB)",
+  "compute": "100% Local CPU Server",
+  "poplight_share_pct": 30.0,
+  "mt_weights": {
+    "MT1_full_luo_s951": 0.0,
+    "MT2_poplight_s952": 0.05,
+    "MT3_full_luo_pseudo_g2_s953": 0.085,
+    "MT4_full_luo_knots_g2_s954": 0.115,
+    "MT5_full_g16_knots_g2_s955": 0.28,
+    "MT6_poplight_g2_s956": 0.08,
+    "MT7_full_luo_d256_3L_g2_s957": 0.0,
+    "MT8_poplight_pseudo_g2_s958": 0.17,
+    "MT17_edge_luo_g16_clean_s971": 0.09,
+    "MT18_edge_g16_pfdclean_s972": 0.09,
+    "DCN1_full_g16_d256_tabm16_g6_s991": 0.04
+  },
+  "h_gate": {
+    "w44_h0": 0.55,
+    "w44_h1_15": 0.3,
+    "wdcn_h1_15": 0.18,
+    "wdcn_h16_60": 0.15
+  },
+  "live_graph": {
+    "weights": {
+      "LG_XGB_d6": 0.22,
+      "LG_XGB_lg63": 0.18,
+      "LG_LGB_BCE": 0.18,
+      "LG_CB_QSM_d6": 0.42
+    },
+    "alpha": 0.45,
+    "zero_val_labels": true
+  },
+  "b3_v2_cha_scale": 0.75,
+  "neg_anon_added_test": 8,
+  "stage2": {
+    "type": "linear_qsm_5seed_bagged",
+    "regs": [
+      20000.0,
+      30000.0
+    ],
+    "weights": [
+      0.55,
+      0.45
+    ],
+    "seeds": [
+      42,
+      100,
+      2026,
+      7,
+      999
+    ]
+  },
+  "item_eb": {
+    "mode": "flat_full",
+    "prior": 0.8,
+    "alpha": 0.5
+  },
+  "cv_5seed_vs_v049": {
+    "dALL": 0.000465,
+    "se": 0.000189,
+    "dP": 0.000764,
+    "dR": 0.000978,
+    "dFWD": 0.00089,
+    "c40": 0.00122,
+    "nf": 0.000567,
+    "m30": 0.000396,
+    "H15": 0.007975,
+    "dQ": -0.00056,
+    "dQl": -7.5e-05,
+    "pD3": 0.000313,
+    "sw": "5/5/5/5",
+    "s2p": 96.06,
+    "dzF": 0.00107,
+    "pub_noobs_mean": 0.0,
+    "flips": {
+      "flips": 315,
+      "pct": 3.6713286713286712,
+      "df5": 0.022991216750371968,
+      "dcp": 0.028481152320863304,
+      "dfr": 17.77777777777778
+    }
+  },
+  "cv_5seed_vs_v046c": {
+    "dALL": 0.000686,
+    "se": 0.000308,
+    "dP": 0.000967,
+    "dR": 0.001207,
+    "dFWD": 0.000899,
+    "c40": 0.001463,
+    "nf": 0.001914,
+    "m30": 0.001108,
+    "H15": 0.007532,
+    "dQ": -0.000915,
+    "dQl": -8.7e-05,
+    "pD3": 0.000506,
+    "sw": "5/5/5/5",
+    "s2p": 96.06,
+    "dzF": 0.00292,
+    "pub_noobs_mean": 0.0,
+    "flips": {
+      "flips": 622,
+      "pct": 7.24941724941725,
+      "df5": 0.018234571843285252,
+      "dcp": 0.022027990539132458,
+      "dfr": 11.093247588424438
+    }
+  },
+  "submission_path": "runs/submissions/v052a_livegraph4p_dcn4_hgate.parquet",
+  "sha256": "5d85202ea8361a9d7ebdcc9903fd6f16691ef484fa8f4f2fc3afceb428a822b7",
+  "validation": {
+    "rows": 2904806,
+    "feeds": 28595,
+    "status": "passed"
+  },
+  "vs_live_submissions": {
+    "v046c (0.402133 LB)": {
+      "rank_corr": 0.997976,
+      "top1_agreement_pct": 92.964
+    },
+    "v049  (0.402312 LB)": {
+      "rank_corr": 0.999221,
+      "top1_agreement_pct": 96.328
+    }
+  },
+  "reproduce_command": "OPENBLAS_NUM_THREADS=4 POLARS_MAX_THREADS=4 .venv/bin/python -u tools/build_v052_cpu.py --preset v052_dcn4_lg4_045 --out runs/submissions/v052a_livegraph4p_dcn4_hgate.parquet --config-out configs/v052a_livegraph4p_dcn4_hgate.json"
+}

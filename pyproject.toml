@@ -1,0 +1,26 @@
+[project]
+name = "avito-recsys-2026"
+version = "0.1.0"
+description = "Reproducible ranking baseline for Avito ML Cup 2026"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=1.26,<3",
+    "polars>=1.30,<2",
+    "pyarrow>=19,<25",
+    "lightgbm>=4.6,<5",
+    "catboost>=1.2.8,<2",
+    "scipy>=1.13,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

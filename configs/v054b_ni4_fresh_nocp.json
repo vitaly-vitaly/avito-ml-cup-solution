@@ -1,0 +1,42 @@
+{
+  "name": "v054b_ni4_fresh_nocp",
+  "parent_baseline": "v049_10mt_edge_pfdclean (0.4023123 Public LB)",
+  "pipeline_config": {
+    "w_mt": {
+      "MT2_poplight_s952": 0.05,
+      "MT3_full_luo_pseudo_g2_s953": 0.06283,
+      "MT4_full_luo_knots_g2_s954": 0.08197,
+      "MT5_full_g16_knots_g2_s955": 0.12764,
+      "MT6_poplight_g2_s956": 0.08,
+      "MT8_poplight_pseudo_g2_s958": 0.17,
+      "MT17_edge_luo_g16_clean_s971": 0.05743,
+      "MT18_edge_g16_pfdclean_s972": 0.05013,
+      "NI1_full_g16_next": 0.1,
+      "NI3_full_g16_next_deep": 0.1,
+      "NI4_full_luo_g16_next2_d320": 0.12
+    },
+    "a_mt": 0.85,
+    "ft_w": 0.5,
+    "w_r6": 0.0,
+    "cp_weights": {
+      "wcp0": 1.0
+    },
+    "live_weights": {
+      "LG_ENS3": 0.45,
+      "SLG_all": 0.35
+    },
+    "s2_seeds": [
+      42,
+      100,
+      2026,
+      777,
+      999
+    ],
+    "w_b3_cha": 0.75,
+    "use_neg_anon": true
+  },
+  "eb_mode": "fresh_nocp",
+  "submission_path": "runs/submissions/v054b_ni4_fresh_nocp.parquet",
+  "sha256": "4f2157d0c868e542c5da8335114de2b44506983405d54b32ec59151c80402ae0",
+  "reproduce_command": "OPENBLAS_NUM_THREADS=4 POLARS_MAX_THREADS=4 .venv/bin/python -u -m tools.audit_and_build_v053 --mode build --config-json configs/v054b_ni4_fresh_nocp.json --eb-mode fresh_nocp --out runs/submissions/v054b_ni4_fresh_nocp.parquet"
+}

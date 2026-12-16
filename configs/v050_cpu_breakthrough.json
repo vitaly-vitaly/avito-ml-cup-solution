@@ -1,0 +1,39 @@
+{
+  "name": "v050_cpu_breakthrough",
+  "parent_baselines": {
+    "v046c": "0.402133 Public LB",
+    "v049": "0.40231225876163895 Public LB"
+  },
+  "changes": [
+    "Added 9-model, 5-architecture zero-memorization 292k CPU standalone suite (S5_9 on 299 clean causal features: X170 + g16 + ctx21 + covis3 + gk26 + COEC12 + hdiv8, ZERO luo5, ZERO val labels) integrated non-dilutively into Stage-2 Linear QSM (reg=20k/30k) as 3 orthogonal paradigm families: GB5 (LGB_SoftCE, LGB_BCE, XGB_d7, XGB_SoftCE, XGB_lg95), RK2 (LGB_Lambda, CB_QSM_d6), NN2 (PyTorch DCNv2_QSM, TabM_PLR_QSM)",
+    "5-seed bagged Stage-2 Linear QSM test predictions (50% 5-seed x 5-fold mean + 50% full-val reg*1.25 fit)",
+    "Added train-fitted B3_v2 Channel A (multi-click within-feed hit propagation, fitted strictly on 60,000 train feeds + MT18 prior, zero val labels)",
+    "Added 8 verified anonymous/cross-UID session repeat negatives (-3.0, mb>=4 consecutive history bigrams, 0.10% CTR on train, 0 FP on val)",
+    "Upgraded val->test ItemEB from flat_full (0.80/0.50) to chronologically verified fresh_nocp (non-future prior + log(m) calibration, pr=0.50/1.00, al=0.65/0.50; verified across both fit->tune and fit+tune->late splits with dzF=+0.0001)",
+    "Preserved exact v049 10-MT Stage-1 (30% true poplight share, ftw=0.50, rv0, cp5+fj9, zero anti-FRESH tilt)"
+  ],
+  "s5_mode": "3grp",
+  "nf_scale": 0.0,
+  "s5_models": [
+    "S5_LGB_SoftCE",
+    "S5_LGB_BCE",
+    "S5_LGB_Lambda",
+    "S5_XGB_d7",
+    "S5_XGB_SoftCE",
+    "S5_XGB_lg95",
+    "S5_CB_QSM_d6",
+    "S5_DCNv2_QSM",
+    "S5_TabM_PLR_QSM"
+  ],
+  "eb_mode": "fresh_nocp",
+  "eb_params": {
+    "pr_fresh": 0.50,
+    "pr_warm": 1.00,
+    "al_fresh": 0.65,
+    "al_warm": 0.50
+  },
+  "b3_v2_channel_a": true,
+  "anon_repeat_neg": true,
+  "submission_path": "runs/submissions/v050_cpu_breakthrough.parquet",
+  "reproduce_command": "OPENBLAS_NUM_THREADS=16 OMP_NUM_THREADS=16 .venv/bin/python -u -m tools.make_sub_v050_cpu --s5-mode 3grp --nf-scale 0.0 --out runs/submissions/v050_cpu_breakthrough.parquet"
+}

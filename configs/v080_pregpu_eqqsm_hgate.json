@@ -1,0 +1,84 @@
+{
+  "name": "v080_pregpu_eqqsm_hgate",
+  "public_lb": 0.4037037771961336,
+  "delta_vs_v060_final_lb": 0.000131480214859,
+  "notes": "Pre-GPU v080 breakthrough: 0.35*v060_S2 + 0.45*v080_m10_eqqsm (equal-feed QSM, 48 clean S1 incl. TabM420_Hard+LGB/XGB/CB_KD420+LGB_KD310_Pop+tr anchors, FreshPack v1-v7 incl. live_ctr_v7, freshness-aligned V13/v14/v17 CP) + 0.20*v080_m08_xgb_livectr + surgical H<=15 Stage-3 gate (H0=0,H1-15=0.30,H>15=1.0), locked flat_v049 ItemEB, ZERO MT19.",
+  "submission_path": "runs/submissions/v080_pregpu_eqqsm_hgate.parquet",
+  "sha256": "c2790e777b64a78eb69f6140c76094e646ddbc19d67cd1b532e043c2350a8cb4",
+  "size_mb": 20.05,
+  "eb_mode": "flat_v049",
+  "blend_v60": 0.0,
+  "inputs": {
+    "val_pred": "scratch/v080/candidates/val_v080_pregpu_eqqsm_hgate.npy",
+    "test_pred": "scratch/v080/candidates/test_v080_pregpu_eqqsm_hgate.npy"
+  },
+  "gates_vs_v060_final": {
+    "ALL": 0.4088399459309631,
+    "dALL": 0.0002705539253039862,
+    "seALL": 0.000316566282766879,
+    "PUB": 0.3859688271901006,
+    "dPUB": 0.00013101767967894402,
+    "PRV": 0.38265817304285077,
+    "dPRV": 0.00011791960699059819,
+    "LATE": 0.4074719558795719,
+    "dLATE": 0.0004236187395796265,
+    "seLATE": 0.0005266290171453742,
+    "FWD": 0.40726882155554395,
+    "dFWD": 0.00022048441555166942,
+    "M80": 0.3083865291071178,
+    "dM80": -0.0001731899585443881,
+    "H15": 0.43416808223863446,
+    "dH15": 0.004611901728335255,
+    "NOFUT": 0.5404292596097917,
+    "dNOFUT": -0.0008252962371518846,
+    "XCOLD": 0.4920097056492322,
+    "dXCOLD": 0.000711301667627684,
+    "POSW": 0.41052681542395963,
+    "dPOSW": 0.00023799149781367213,
+    "Q": 3.6760386136275187,
+    "Ql": 3.6728980804171516,
+    "Qlf": 3.672694270802833,
+    "H1": 0.13547805588296472,
+    "pD3": -5.0779318587834685e-05,
+    "df5": 0.01911861036789897,
+    "dcp": 0.09261109778007867,
+    "dfr": -2.4163568773234223,
+    "par": 99.4774599261903
+  },
+  "click_redraw_se": {
+    "temper": 0.8,
+    "n_sim": 400,
+    "pub": {
+      "n_feeds": 8580,
+      "paired_se": 0.0006450699639053924
+    },
+    "priv": {
+      "n_feeds": 20015,
+      "paired_se": 0.0004020135890568663
+    }
+  },
+  "agreements": {
+    "v060_FINAL": {
+      "rank_corr": 0.9986840862816428,
+      "top1_agree_pct": 94.12134988634376
+    },
+    "v053d": {
+      "rank_corr": 0.9958496594706887,
+      "top1_agree_pct": 87.0326980241301
+    }
+  },
+  "sub_info": {
+    "path": "runs/submissions/v080_pregpu_eqqsm_hgate.parquet",
+    "sha256": "c2790e777b64a78eb69f6140c76094e646ddbc19d67cd1b532e043c2350a8cb4",
+    "check": {
+      "rows": 2904806,
+      "feeds": 28595,
+      "status": "passed"
+    },
+    "eb_mode": "flat_v049",
+    "vs_v049": {
+      "rank_corr": 0.9930759618600363,
+      "top1_agreement_pct": 83.14040916244099
+    }
+  }
+}

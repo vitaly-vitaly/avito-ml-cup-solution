@@ -1,0 +1,42 @@
+{
+  "name": "v053e_gen7_q4_live3",
+  "parent_baseline": "v049_10mt_edge_pfdclean (0.4023123 Public LB)",
+  "pipeline_config": {
+    "w_mt": {
+      "MT2_poplight_s952": 0.01,
+      "MT3_full_luo_pseudo_g2_s953": 0.078,
+      "MT4_full_luo_knots_g2_s954": 0.094,
+      "MT5_full_g16_knots_g2_s955": 0.04,
+      "MT6_poplight_g2_s956": 0.055,
+      "MT8_poplight_pseudo_g2_s958": 0.035,
+      "MT17_edge_luo_g16_clean_s971": 0.096,
+      "NI1_full_g16_next": 0.164,
+      "NI3_full_g16_next_deep": 0.208,
+      "MT22_poplight_v2_tabm8_d256_g6_nopseudo_s984": 0.22
+    },
+    "a_mt": 0.85,
+    "ft_w": 0.5,
+    "w_r6": 0.0,
+    "cp_weights": {
+      "wcp0": 1.0
+    },
+    "live_weights": {
+      "LG_ENS3": 0.45,
+      "SLG_all": 0.35,
+      "LG2_clean": 0.5
+    },
+    "s2_seeds": [
+      42,
+      100,
+      2026,
+      777,
+      999
+    ],
+    "w_b3_cha": 0.75,
+    "use_neg_anon": true
+  },
+  "eb_mode": "flat_v049",
+  "submission_path": "runs/submissions/v053e_gen7_q4_live3.parquet",
+  "sha256": "f2607d98b2dd43199d1049c6e47c262cedaff0726784819389739e29b6fb459f",
+  "reproduce_command": "OPENBLAS_NUM_THREADS=4 POLARS_MAX_THREADS=4 .venv/bin/python -u -m tools.audit_and_build_v053 --mode build --config-json configs/v053e_gen7_q4_live3.json --eb-mode flat_v049 --out runs/submissions/v053e_gen7_q4_live3.parquet"
+}

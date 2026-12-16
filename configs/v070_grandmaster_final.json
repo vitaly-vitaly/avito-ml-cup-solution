@@ -1,0 +1,101 @@
+{
+  "name": "v070_grandmaster_final",
+  "candidate_id": "L12_CP70b_E15_06_S3light",
+  "parent_baselines": {
+    "v053d_live_slg": 0.40305798,
+    "v060m1_r7_v13_golds2_lupi18_tx": 0.4034557,
+    "v060_gen10_final_solo": 0.4035722969812746
+  },
+  "public_lb": 0.4032754616946799,
+  "delta_vs_v060_lb": -0.00029684,
+  "delta_vs_v053d_lb": 0.00021748,
+  "builder_script": "tools/v070/audit_v070_cp_locked_final.py",
+  "architecture": {
+    "decomposition": "CP-locked split: nocp_v070 rescaled strictly to nocp60_sd before adding undiluted cp70b",
+    "nocp_formula": "nocp60 + 0.06*E15_neural + 0.02*S1_GBDT_384 + 0.18*tv3_24_cb + 0.12*t48_qsm + 0.12*r13_nh2 + 0.08*c48_geo",
+    "cp70b_weights": {
+      "wcp0": 0.45,
+      "V13_CAVITY_BP2_ENS5": 0.10,
+      "V14_ENS": 0.15,
+      "CP_LG_v16_Master_hf": 0.08,
+      "CP_LG_v17_BP2_ENS3_hf": 0.22
+    },
+    "e15_neural_members": {
+      "MT10_poplight_pre2_pseudo_rdrop_g3_s960": 0.30,
+      "MT12_full_luo_g16_pre2_knots_g3_s962": 0.20,
+      "MT19_poplight_v2_d256_3L_g6_s981": 0.20,
+      "lupi3_ni2_poplight": 0.15,
+      "NI5_poplight_next2_d320": 0.15
+    },
+    "s1_gbdt_384_members": {
+      "S1_LGB_384_Full_g16v3": 0.45,
+      "S1_XGB_384_Full_g16v3": 0.35,
+      "S1_LGB_274_Poplight": 0.20
+    },
+    "stage3_deltas": {
+      "tv3_24_cb": "Tree Sniper v5.5 CatBoost QSM K=24 on v070_v3_solo (0.18x)",
+      "t48_qsm": "Tree Sniper v5.5 5-fam QSM K=48 on v070_solo (0.12x)",
+      "r13_nh2": "Physics-locked ~has_fut 0.45*r13_lgb + 0.55*r13_et (0.12x)",
+      "c48_geo": "Zero-val-label CLONE-48K Pure Top-128 Slate Geometry LGB+ET+CB (0.08x)"
+    }
+  },
+  "overrides": {
+    "hits_t": "+1e3 (197 test rows > 500.0, 108/108 hit feeds & 58/58 pub hits at rank 1.0)",
+    "neg_t_eff": "-3.0 (mean(sc[neg])=0.0506)",
+    "b3_t": "+0.75"
+  },
+  "eb_mode": "flat_nocp (pr=0.80, al=0.50)",
+  "audit_metrics_vs_v060_final": {
+    "ALL": 0.40898,
+    "dALL": 0.00041,
+    "dALL_se": 0.00022,
+    "bootstrap_win_pct": 97.0,
+    "CLEAN75": 0.40068,
+    "dCLN": 0.00027,
+    "dPUB": 0.00015,
+    "dPRV": 0.00002,
+    "LATE": 0.40730,
+    "dLA": 0.00025,
+    "M_gt_80": 0.30919,
+    "dM80": 0.00063,
+    "QSM": 3.67731,
+    "dQ": -0.00001,
+    "QSM_cln": 3.64020,
+    "dQc": -0.00045,
+    "QSM_late": 3.67460,
+    "dQl": -0.00020,
+    "Hit_at_1": 0.13652,
+    "dH1": 0.00104,
+    "pD3_dNDCG": 0.00024,
+    "df5": 0.0205,
+    "dcp": 0.1303,
+    "dfr_pct": 16.82,
+    "parity_pct": 99.0
+  },
+  "click_redraw_se_400": {
+    "pub_8580_se": 0.00056567,
+    "priv_20015_se": 0.00036011
+  },
+  "submission": {
+    "path": "runs/submissions/v070_grandmaster_final.parquet",
+    "sha256": "916f82aa1d3b6b57bdf6af48f44d915273f9d9c4a9bace5bd5238f0dcf3253a2",
+    "validate": {
+      "rows": 2904806,
+      "feeds": 28595,
+      "status": "passed"
+    },
+    "vs_v060_gen10_final_solo": {
+      "rank_corr": 0.999534,
+      "top1_agree_pct": 95.58
+    }
+  },
+  "lb_postmortem": {
+    "observed_gap": "-0.00029684 vs v060_gen10_final_solo (0.52 click-redraw SE; Val predicted +0.00041 ALL / +0.00015 PUB)",
+    "root_causes": [
+      "1. Massive freshness shift dfr=+16.82% (vs v060_FINAL dfr=+1.01%): cp70b (v16/v17) + flat_nocp heavily promoted fresh items on Public d+0..d+1.",
+      "2. flat_nocp ItemEB (pr=0.80) vs LB-proven flat_v049 (pr=1.00): repeats the v054b lesson where nocp prior over-boosts val-clicked items whose val clicks came from Counter-Physics spikes.",
+      "3. MT19_poplight_v2_d256_3L_g6_s981 (permanently banned in v060: dALL=-0.00029, dLA=-0.00052) was accidentally included at 20% inside the E15 neural pack.",
+      "4. Incremental CPU stacking on top of v060 (95.6% top-1 agreement) cannot bridge the +0.0035..+0.0065 gap to 0.407+; true breakthrough requires GPU full-train 3.15M architectures (TransGraph-Net v1, OneTrans-Unified, FT_reg_GOLD5) while keeping dfr within [-2%, +3%] and strictly using flat_v049 ItemEB."
+    ]
+  }
+}

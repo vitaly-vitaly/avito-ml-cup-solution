@@ -1,0 +1,98 @@
+{
+  "name": "v060_gen10_privshield",
+  "candidate_id": "P1_Priv43_Pure_M09_T04_C04",
+  "parent_baselines": {
+    "v053d_live_slg": 0.40305798,
+    "v060m1_r7_v13_golds2_lupi18_tx": 0.4034557
+  },
+  "public_lb": null,
+  "notes": "Unsubmitted Private-Shield backup (100% pure Gen-10, 42.5% lag-proof poplight share, PRVm1=+0.00059, Q=3.67735, dcp=+0.0386).",
+  "stage1_stage2_gen10_anchor": {
+    "builder_script": "tools/v060/build_gen10_final_anchors.py",
+    "anchor_name": "gen10_final_priv",
+    "poplight_share": 0.425,
+    "w_mt": {
+      "MT2_poplight_s952": 0.0125,
+      "MT3_full_luo_pseudo_g2_s953": 0.035375,
+      "MT4_full_luo_knots_g2_s954": 0.049075,
+      "MT5_full_g16_knots_g2_s955": 0.081375,
+      "MT6_poplight_g2_s956": 0.05,
+      "MT8_poplight_pseudo_g2_s958": 0.145,
+      "MT17_edge_luo_g16_clean_s971": 0.041125,
+      "MT18_edge_g16_pfdclean_s972": 0.01305,
+      "MT18_CLEAN": 0.0225,
+      "MT20_full_g16_v2_d256_3L_g6_s982": 0.085,
+      "MT22_poplight_v2_tabm8_d256_g6_nopseudo_s984": 0.125,
+      "NI1_full_g16_next": 0.045,
+      "NI3_full_g16_next_deep": 0.04,
+      "NI4_full_luo_g16_next2_d320": 0.065,
+      "NI2_E60": 0.075,
+      "NI2_POP": 0.0925,
+      "DCN1_full_g16_d256_tabm16_g6_s991": 0.0075,
+      "SLATE": 0.0075,
+      "SIM_E34": 0.0075
+    }
+  },
+  "stage3_final_blend": {
+    "builder_script": "tools/v060/finalize_gen10_morning_subs.py",
+    "w_gen10_final_priv": 1.00,
+    "w_v060m1_final": 0.00,
+    "w_meta_v3_ens": 0.90,
+    "meta_v3_members": [
+      "top64_v3_pair_tx_q40",
+      "top64_v3_pair_mlp_q40"
+    ],
+    "w_tree_sniper_v4": 0.40,
+    "tree_sniper_v4_mix": "0.65*priv_K64 + 0.35*solo_K24",
+    "w_blg24_nh": 0.00,
+    "w_cp_cal": 0.04,
+    "cp_cal_vector": "0.65*wcp0 + 0.35*V13_CAVITY_BP2_ENS5"
+  },
+  "overrides": {
+    "hits_t": "+1e3 (197 test rows > 500.0, 108/108 hit feeds & 58/58 pub hits at rank 1.0)",
+    "neg_t_eff": "-3.0",
+    "b3_t": "+0.75"
+  },
+  "eb_mode": "flat_v049",
+  "audit_metrics": {
+    "ALL": 0.40820869,
+    "QSM": 3.67734945,
+    "QSM_late": 3.67486446,
+    "Hit_at_1": 0.13478472,
+    "dALL_vs_v053d": 0.00068204,
+    "dALL_vs_v060m1": -0.00028354,
+    "dPUB_vs_v060m1": 0.00013337,
+    "dPRV_vs_v060m1": 0.00059302,
+    "dLATE_vs_v060m1": -0.00002287,
+    "priv_d3_dNDCG_vs_v053d": 0.00073844,
+    "priv_d3_dQSM_vs_v053d": -0.00335970,
+    "pub_top1_flips_vs_v060m1": {
+      "flips": 794,
+      "pct": 9.2541,
+      "df5": 0.03147,
+      "dcp": 0.03862,
+      "dfr_pct": -4.7859
+    },
+    "click_redraw_se_400sim": {
+      "pub_se": 0.0005623,
+      "priv_se": 0.0003493
+    },
+    "agreements": {
+      "vs_v053d_rank_corr": 0.99667,
+      "vs_v053d_top1_pct": 89.11,
+      "vs_v060m1_rank_corr": 0.99704,
+      "vs_v060m1_top1_pct": 90.82,
+      "vs_v049_rank_corr": 0.99443,
+      "vs_v049_top1_pct": 85.45
+    }
+  },
+  "submission": {
+    "path": "runs/submissions/v060_gen10_privshield.parquet",
+    "sha256": "869ec1141f9a888361f78f71e3a15a42a933680501bf869db61ce9fd39077ee5",
+    "check": {
+      "rows": 2904806,
+      "feeds": 28595,
+      "status": "passed"
+    }
+  }
+}

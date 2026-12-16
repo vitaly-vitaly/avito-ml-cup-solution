@@ -1,0 +1,24 @@
+{
+  "name": "v049_10mt_edge_pfdclean",
+  "parent_baseline": "v046c (0.402133 Public LB)",
+  "changes": [
+    "Added MT17_edge_luo_g16_clean_s971 (full_luo_g16 without pre2, edge_bias=1, knots=1, f32 f1..f5, NorMuon, clean 8-model non-MT teacher, Classic gk26 FT) at 9%",
+    "Added MT18_edge_g16_pfdclean_s972 (leak-free full_g16 without luo5/pre2, edge_bias=1, knots=1, f32 f1..f5, NorMuon, H5 unconfounded freeze-anchored random-feed PFD teacher without PositionBiasHead, Classic gk26 FT) at 9%",
+    "Preserved exact v046c 30% true poplight share (MT2+MT6+MT8), MT5=28%, exact v046c CP/Stage-2/flat ItemEB"
+  ],
+  "weights": {
+    "MT1_full_luo_s951": 0.0,
+    "MT2_poplight_s952": 0.05,
+    "MT3_full_luo_pseudo_g2_s953": 0.0985,
+    "MT4_full_luo_knots_g2_s954": 0.1285,
+    "MT5_full_g16_knots_g2_s955": 0.28,
+    "MT6_poplight_g2_s956": 0.08,
+    "MT7_full_luo_d256_3L_g2_s957": 0.013,
+    "MT8_poplight_pseudo_g2_s958": 0.17,
+    "MT17_edge_luo_g16_clean_s971": 0.09,
+    "MT18_edge_g16_pfdclean_s972": 0.09
+  },
+  "eb_mode": "flat",
+  "submission_path": "runs/submissions/v049_10mt_edge_pfdclean.parquet",
+  "reproduce_command": "OPENBLAS_NUM_THREADS=4 POLARS_MAX_THREADS=4 .venv/bin/python -u -m tools.audit_v047b_gate --weights-json '{\"MT1_full_luo_s951\": 0.0, \"MT2_poplight_s952\": 0.05, \"MT3_full_luo_pseudo_g2_s953\": 0.0985, \"MT4_full_luo_knots_g2_s954\": 0.1285, \"MT5_full_g16_knots_g2_s955\": 0.28, \"MT6_poplight_g2_s956\": 0.08, \"MT7_full_luo_d256_3L_g2_s957\": 0.013, \"MT8_poplight_pseudo_g2_s958\": 0.17, \"MT17_edge_luo_g16_clean_s971\": 0.09, \"MT18_edge_g16_pfdclean_s972\": 0.09}' --eb-mode flat --out runs/submissions/v049_10mt_edge_pfdclean.parquet"
+}

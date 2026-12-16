@@ -1,0 +1,33 @@
+{
+  "name": "v053a_prelim_ni1_lg",
+  "parent_baseline": "v049_10mt_edge_pfdclean (0.4023123 Public LB)",
+  "pipeline_config": {
+    "w_mt": {
+      "MT2_poplight_s952": 0.05,
+      "MT3_full_luo_pseudo_g2_s953": 0.0985,
+      "MT4_full_luo_knots_g2_s954": 0.1285,
+      "MT5_full_g16_knots_g2_s955": 0.2,
+      "MT6_poplight_g2_s956": 0.08,
+      "MT8_poplight_pseudo_g2_s958": 0.17,
+      "MT17_edge_luo_g16_clean_s971": 0.09,
+      "MT18_edge_g16_pfdclean_s972": 0.063,
+      "NI1_full_g16_next": 0.12
+    },
+    "a_mt": 0.85,
+    "ft_w": 0.5,
+    "w_r6": 0.0,
+    "cp_weights": {
+      "wcp0": 1.0
+    },
+    "live_weights": {
+      "LG_ENS3": 0.45
+    },
+    "s2_seeds": [
+      42
+    ]
+  },
+  "eb_mode": "flat_v049",
+  "submission_path": "runs/submissions/v053a_prelim_ni1_lg.parquet",
+  "sha256": "815291b2dad4a13153302557b32b38bb748fe856d39cf9e394ee6a456080b734",
+  "reproduce_command": "OPENBLAS_NUM_THREADS=4 POLARS_MAX_THREADS=4 .venv/bin/python -u -m tools.audit_and_build_v053 --mode build --config-json configs/v053a_prelim_ni1_lg.json --eb-mode flat_v049 --out runs/submissions/v053a_prelim_ni1_lg.parquet"
+}

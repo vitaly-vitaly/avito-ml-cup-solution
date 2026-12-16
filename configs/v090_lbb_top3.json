@@ -1,0 +1,86 @@
+{
+  "name": "v090_lbb_top3",
+  "method": "lb_anchored_rankit_blend",
+  "notes": "LB-anchored rankit blend of top-3 Public LB submissions (gen11_gpu_fullval 0.45 + gen12_final_champ 0.30 + pregpu_eqqsm_hgate 0.25) for zero-val-overfit variance reduction.",
+  "weights": {
+    "gen11_gpu_fullval": 0.45,
+    "gen12_final_champ": 0.3,
+    "pregpu_eqqsm_hgate": 0.25
+  },
+  "component_files": {
+    "gen11_gpu_fullval": "v080_gen11_gpu_fullval.parquet",
+    "gen12_final_champ": "v080_gen12_final_champ.parquet",
+    "pregpu_eqqsm_hgate": "v080_pregpu_eqqsm_hgate.parquet"
+  },
+  "component_public_lb": {
+    "gen11_gpu_fullval": 0.40386078,
+    "gen12_final_champ": 0.40363863,
+    "pregpu_eqqsm_hgate": 0.40370378
+  },
+  "submission_path": "runs/submissions/v090_lbb_top3.parquet",
+  "sha256": "3b2dc939f1403493db105a55d25aa0d9d71bb056adea5367d8c44c54b78dd13c",
+  "size_mb": 19.17,
+  "validation": {
+    "rows": 2904806,
+    "feeds": 28595,
+    "status": "passed"
+  },
+  "override_audit": {
+    "hits_total": 197,
+    "hits_rank1_feeds": 108,
+    "hits_pub_rank1_feeds": 58,
+    "all_hits_strict_topk": true,
+    "neg_rows": 516,
+    "mean_score_neg": 0.05083,
+    "within_feed_ties": 0
+  },
+  "vs_LIVE_0.40386": {
+    "mean_per_feed_spearman": 0.999352,
+    "global_rank_corr": 0.999715,
+    "top1_agree_all_pct": 98.283,
+    "top1_agree_pub_pct": 98.345,
+    "top1_agree_prv_pct": 98.256
+  },
+  "agreements_all_lb": {
+    "gen11_gpu_fullval": {
+      "mean_per_feed_spearman": 0.999352,
+      "top1_agree_pct": 98.283
+    },
+    "pregpu_eqqsm_hgate": {
+      "mean_per_feed_spearman": 0.997625,
+      "top1_agree_pct": 95.083
+    },
+    "gen12_final_champ": {
+      "mean_per_feed_spearman": 0.997991,
+      "top1_agree_pct": 95.513
+    },
+    "v060_gen10_final_solo": {
+      "mean_per_feed_spearman": 0.994832,
+      "top1_agree_pct": 90.883
+    },
+    "v060m1": {
+      "mean_per_feed_spearman": 0.991018,
+      "top1_agree_pct": 86.571
+    },
+    "v060m2b": {
+      "mean_per_feed_spearman": 0.991918,
+      "top1_agree_pct": 87.274
+    },
+    "v060_pure_qsm": {
+      "mean_per_feed_spearman": 0.995502,
+      "top1_agree_pct": 91.638
+    },
+    "gen12_r1_purescroll": {
+      "mean_per_feed_spearman": 0.998305,
+      "top1_agree_pct": 95.992
+    },
+    "v070_grandmaster": {
+      "mean_per_feed_spearman": 0.994878,
+      "top1_agree_pct": 91.149
+    },
+    "v053d_live_slg": {
+      "mean_per_feed_spearman": 0.989768,
+      "top1_agree_pct": 84.693
+    }
+  }
+}
